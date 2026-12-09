@@ -4366,7 +4366,18 @@ if __name__ == "__main__":
     import uvicorn
     uvicorn.run(
         app,
-        host=os.getenv("HOST", "127.0.0.1"),
+        host=os.getenv("HOST", "127.0.0.1"),        
         port=int(os.getenv("PORT", "8000")),
         reload=False
-    )
+    )             id INTEGER PRIMARY KEY CHECK(id=1),
+            depth INTEGER NOT NULL DEFAULT 12,
+            density TEXT NOT NULL DEFAULT 'comfortable',
+            layout TEXT NOT NULL DEFAULT 'grid',
+            updated_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS voice_preferences (
+            id INTEGER PRIMARY KEY CHECK(id=1), language TEXT NOT NULL DEFAULT 'auto',
+            voice_name TEXT NOT NULL DEFAULT '', rate REAL NOT NULL DEFAULT 0.95,
+            pitch REAL NOT NULL DEFAULT 1.0, auto_speak INTEGER NOT NULL DEFAULT 1,
+            updated_at TEXT NOT NULL
+        );
