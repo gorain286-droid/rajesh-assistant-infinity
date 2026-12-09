@@ -4380,4 +4380,8 @@ if __name__ == "__main__":
             voice_name TEXT NOT NULL DEFAULT '', rate REAL NOT NULL DEFAULT 0.95,
             pitch REAL NOT NULL DEFAULT 1.0, auto_speak INTEGER NOT NULL DEFAULT 1,
             updated_at TEXT NOT NULL
-        );
+        );           data = json.loads(raw)
+
+      # Blocked / filtered prompts
+      feedback = data.get("promptFeedback") or {}
+      block_reason = feedback.get("blockReason")a
